@@ -1,0 +1,17 @@
+# Swift Package Manager & Xcode build artifacts
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+*.xcuserstate
+Package.resolved
+
+# Local release app bundle output
+dist/
+
+# macOS & editor noise
+.DS_Store
+*.swp
+*~
+/tmp/

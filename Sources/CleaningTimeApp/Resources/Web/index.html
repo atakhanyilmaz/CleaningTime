@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CleaningTime — Sparkle Buddy</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      background-color: transparent;
+    }
+
+    #stage-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    #stage-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    #stage-canvas.interactive-hover {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage-container">
+    <canvas id="stage-canvas" aria-label="Sparkle Buddy interactive 3D companion"></canvas>
+  </div>
+
+  <!-- Local offline Three.js bundle + modular OOP scene scripts (zero network requests) -->
+  <script src="./three.min.js"></script>
+  <script src="./SparkleBuddyScene.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
