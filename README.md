@@ -3,12 +3,12 @@
 
   <h1>CleaningTime</h1>
 
-  <p><strong>Lock your keyboard &amp; trackpad, darken every display, and clean your Mac safely — accompanied by an offline 3D Sparkle Buddy.</strong></p>
+  <p><strong>Lock your keyboard &amp; trackpad, darken every display, and clean your Mac safely — accompanied by an offline interactive Anime Maid companion.</strong></p>
 
   <p>
     <img src="https://img.shields.io/badge/macOS-14%2B-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 14+" />
     <img src="https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 6" />
-    <img src="https://img.shields.io/badge/Three.js-3D%20Offline-049EF4?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js 3D" />
+    <img src="https://img.shields.io/badge/Companion-Anime%20Maid%202.5D-7C5CE6?style=flat-square" alt="Anime Maid Companion" />
     <img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat-square" alt="MIT License" />
   </p>
 </div>
@@ -17,7 +17,7 @@
 
 ## Overview
 
-**CleaningTime** is a native, open-source macOS utility built for wiping down your keyboard, trackpad, mouse, and displays without accidentally triggering shortcuts, deleting files, or sending half-typed messages. Inspired by tools like Cleanup Buddy, CleaningTime combines low-level macOS input lockdown (`CGEventTap`), multi-display blackout overlays, an unbreakable emergency unlock failsafe, and a playful 100% offline **Three.js 3D Companion ("Sparkle Buddy")** — all in a lightweight native SwiftUI/AppKit menu bar app with zero telemetry.
+**CleaningTime** is a native, open-source macOS utility built for wiping down your keyboard, trackpad, mouse, and displays without accidentally triggering shortcuts, deleting files, or sending half-typed messages. Inspired by tools like Cleanup Buddy, CleaningTime combines low-level macOS input lockdown (`CGEventTap`), multi-display blackout overlays, an unbreakable emergency unlock failsafe, and a playful 100% offline **Live2D-style Anime Maid Companion** matched directly to the app icon — all in a lightweight native SwiftUI/AppKit menu bar app with zero external dependencies and zero telemetry.
 
 ## Features
 
@@ -25,19 +25,20 @@
 - **Single Global Shortcut Toggle (`⌘⌥L`)** — Press `⌘⌥L` (fully customizable via the built-in Shortcut Recorder in Settings) from anywhere on your Mac to instantly lock & darken, and press it again to unlock & restore.
 - **Instant `Esc` Screen-Dim Toggle** — While locked, tap `Esc` anytime to toggle the dark screen overlay on or off so you can spot every speck of dust, fingerprint, and smudge without ending your cleaning session.
 - **1.5s Dual-`⌘` Emergency Unlock Failsafe** — Hold both the **Left `⌘` and Right `⌘`** keys simultaneously for `1.5` seconds as an unbreakable hardware escape hatch, even if you forget your custom shortcut.
-- **Multi-Display Screen Blackout & Floating HUD Pill** — Covers every connected display with an adjustable dark overlay (**60%–100% Pitch Black**) and a subtle floating HUD pill displaying live elapsed time, blocked input counts, and unlock hints.
-- **Offline Three.js 3D Companion ("Sparkle Buddy")** — An interactive WebGL/Three.js 3D mascot bundled right inside the app (no internet required) that adapts to Dark and Light mode, activates a protective cleaning shield, reacts dynamically to blocked wipes, and bursts into celebration when your session finishes.
+- **Multi-Display Screen Blackout & Floating HUD Pill** — Covers every connected display with an adjustable dark overlay (**60%–100% Pitch Black**) and a subtle twilight-plum floating HUD pill displaying live elapsed time, blocked input counts, and unlock hints.
+- **Offline Interactive Anime Maid Companion** — Modeled directly after the CleaningTime app icon (purple hair, scalloped white maid headdress, sapphire eyes, coral-pink bow, and stitched mint microfiber cloth) with smooth cursor eye-tracking, 2.5D head/hair parallax, natural blinking & signature winking, active cloth-wiping animation, lavender-mint magic barrier ripples on blocked inputs, and celebratory sparkle & heart showers across both Dark and Light macOS themes.
+- **Cohesive Icon-Matched Theme** — Every surface, accent, toggle, and speech bubble adapts seamlessly between Dark and Light mode using the icon's violet, coral-pink, microfiber-mint, and pastel sky-lavender palette.
 - **Playful Companion Commentary & Local Session Stats** — Lighthearted English companion remarks paired with on-device lifetime statistics (total sessions, cleaning time, and blocked keystrokes/clicks) stored locally via `UserDefaults` — **100% offline, zero telemetry**.
 - **Native macOS Menu Bar App** — Lives unobtrusively in your menu bar with a crisp custom template icon for one-click start/stop, settings, and quick dashboard access.
 
 ---
 
-## Sparkle Buddy 3D Companion
+## Anime Maid Companion
 
-Sparkle Buddy renders locally inside a native `WKWebView` using bundled **Three.js r149** with procedural studio lighting, iridescent bubbles, and dynamic state animations across Dark Mode, Active Cleaning Shield, Celebration, and Light Mode:
+The companion renders 100% locally inside a transparent native `WKWebView` using a rigged multi-layer SVG character paired with dual HiDPI Canvas2D particle and magic-barrier layers — zero third-party JS bundles, zero network calls:
 
 <div align="center">
-  <img src="docs/assets/sparkle-buddy-3d.png" alt="CleaningTime Sparkle Buddy 3D Companion across Dark, Cleaning Shield, Celebration, and Light states" width="100%" />
+  <img src="docs/assets/anime-maid-companion.png" alt="CleaningTime Anime Maid Companion across Dark Idle, Cleaning Mode Magic Barrier, Celebration Sparkle Shower, and Light Idle states" width="100%" />
 </div>
 
 ---
@@ -54,7 +55,7 @@ Sparkle Buddy renders locally inside a native `WKWebView` using bundled **Three.
 
 ## Architecture (OOP & SOLID)
 
-CleaningTime separates its native presentation layer, testable Swift 6 core domain/services, and offline Three.js WebGL scene along strict protocol boundaries (**7 core protocols** injected into `CleaningCoordinator`):
+CleaningTime separates its native presentation layer, testable Swift 6 core domain/services, and offline Live2D-style interactive companion stage along strict protocol boundaries (**7 core protocols** injected into `CleaningCoordinator`):
 
 ```mermaid
 flowchart LR
@@ -74,11 +75,10 @@ flowchart LR
         Stores["AccessibilityPermissionService\nUserDefaultsPreferencesStore\nSessionHistoryStore"]
     end
 
-    subgraph Web["Resources/Web (Offline Three.js r149 OOP Scene)"]
-        Stage["CleaningStageApp"]
-        Buddy["BuddyCharacter"]
-        FX["BubbleSystem & SparkleBurstSystem"]
-        Env["LightingRig & ProceduralEnvFactory"]
+    subgraph Web["Resources/Web (Offline SVG + Canvas2D Stage)"]
+        Stage["AnimeMaidStageApp"]
+        Rig["Rigged SVG Maid Character\n(Eye Tracking · Parallax · Cloth Wipe)"]
+        FX["HiDPI Canvas2D FX\n(Bokeh · Sparkles · Magic Barrier · Hearts)"]
     end
 
     Delegate --> Coord
@@ -90,9 +90,8 @@ flowchart LR
     Protos -.-> Overlay
     Protos -.-> Remarks
     Protos -.-> Stores
-    Stage --> Buddy
+    Stage --> Rig
     Stage --> FX
-    Stage --> Env
 ```
 
 ---
@@ -101,7 +100,7 @@ flowchart LR
 
 ### Option 1: Download Prebuilt Release
 
-1. Download the latest `CleaningTime-v1.0.0-macOS.zip` from the [**GitHub Releases**](https://github.com/atakhanyilmaz/CleaningTime/releases) page.
+1. Download the latest `CleaningTime` macOS archive from the [**GitHub Releases**](https://github.com/atakhanyilmaz/CleaningTime/releases) page.
 2. Unzip the archive and drag `CleaningTime.app` into your `/Applications` folder.
 3. Launch **CleaningTime** (if macOS Gatekeeper prompts on an ad-hoc signed build, right-click `CleaningTime.app` → **Open**, or allow it in **System Settings → Privacy & Security**).
 
@@ -135,7 +134,7 @@ To intercept keyboard, trackpad, and mouse events system-wide via `CGEventTap`, 
 3. Toggle **CleaningTime** **ON** (if rebuilding locally, remove and re-add `CleaningTime.app` if macOS caches an older code signature).
 
 > **100% Offline & Private**
-> CleaningTime makes **zero network calls**, includes **no analytics or telemetry**, and never logs or transmits what keys you press. Keystrokes and pointer events are simply discarded while Cleaning Mode is active, and only aggregate counts (blocked totals and session durations) are persisted locally on your Mac.
+> CleaningTime makes **zero network calls**, bundles **zero third-party trackers or telemetry**, and never logs or transmits what keys you press. Keystrokes and pointer events are simply discarded while Cleaning Mode is active, and only aggregate counts (blocked totals and session durations) are persisted locally on your Mac.
 
 ---
 
@@ -149,7 +148,7 @@ CleaningTime/
 ├── docs/
 │   └── assets/
 │       ├── app-icon.png
-│       └── sparkle-buddy-3d.png
+│       └── anime-maid-companion.png
 ├── Sources/
 │   ├── CleaningTimeCore/                   # Pure Swift 6 domain, protocols & macOS services
 │   │   ├── Application/
@@ -169,7 +168,7 @@ CleaningTime/
 │   │       ├── SessionHistoryStore.swift
 │   │       ├── UnlockGestureDetector.swift
 │   │       └── UserDefaultsPreferencesStore.swift
-│   └── CleaningTimeApp/                    # SwiftUI/AppKit app, Menu Bar & WKWebView 3D host
+│   └── CleaningTimeApp/                    # SwiftUI/AppKit app, Menu Bar & WKWebView companion host
 │       ├── AppDelegate.swift
 │       ├── main.swift
 │       ├── UI/
@@ -181,14 +180,14 @@ CleaningTime/
 │       │   └── ThreeSceneView.swift
 │       └── Resources/
 │           ├── Assets/                     # AppIcon.icns & MenuBarIconTemplate(@2x).png
-│           └── Web/                        # Offline Three.js r149 + SparkleBuddyScene.js
+│           └── Web/                        # Offline AnimeMaidScene.js + app.js + index.html
 └── Tests/
     └── CleaningTimeCoreTests/              # 26 Swift Testing unit tests with protocol mocks
 ```
 
 ---
 
-## License & Third-Party Credits
+## License
 
 - **CleaningTime** is licensed under the [MIT License](LICENSE) — Copyright © 2026 Atakan Yılmaz.
-- Bundled offline **Three.js (r149)** is licensed under the MIT License — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full attribution.
+- See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependency disclosures (zero bundled third-party runtime libraries).
