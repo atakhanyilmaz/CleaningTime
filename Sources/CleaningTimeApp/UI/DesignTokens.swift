@@ -1,60 +1,103 @@
 import AppKit
 import SwiftUI
 
-// MARK: - Brand Palette & Adaptive Tokens
+// MARK: - Anime Maid Brand Palette & Adaptive Tokens
 
 enum CleaningTheme {
-    // Brand Accents
-    static let primaryCyan = Color(hex: 0x38BDF8)
-    static let secondaryMint = Color(hex: 0x2DD4BF)
-    static let deepAccent = Color(hex: 0x0284C7)
-    static let activeTeal = Color(hex: 0x14B8A6)
+    // Palette sampled directly from the CleaningTime anime maid app icon:
+    // purple hair, coral-pink collar bow, mint microfiber cloth, pastel sky-lavender aura.
+    static let maidViolet = Color(hex: 0x7C5CE6)
+    static let maidVioletSoft = Color(hex: 0x9B82F3)
+    static let ribbonPink = Color(hex: 0xF46B9C)
+    static let clothMint = Color(hex: 0x2EC9BC)
+    static let clothMintBright = Color(hex: 0x67E8DF)
+    static let auraSky = Color(hex: 0x8ED8FF)
+    static let auraPeriwinkle = Color(hex: 0x9AA5FF)
+    static let sapphireEye = Color(hex: 0x2F85F2)
     static let celebrationGold = Color(hex: 0xFBBF24)
     static let permissionAmber = Color(hex: 0xF59E0B)
 
+    // Primary CTA ("Start Cleaning") — violet hair into coral-pink maid ribbon
     static let brandGradient = LinearGradient(
-        colors: [primaryCyan, secondaryMint],
+        colors: [
+            Color(hex: 0x7458E8),
+            Color(hex: 0x9965E6),
+            Color(hex: 0xEB6B9E)
+        ],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
 
+    // Active Cleaning CTA ("Finish Cleaning") — microfiber cloth mint into sky sapphire
     static let activeGradient = LinearGradient(
-        colors: [activeTeal, Color(hex: 0x0D9488)],
+        colors: [
+            Color(hex: 0x23C4B6),
+            Color(hex: 0x4E96F5)
+        ],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
+
+    // Hero companion stage backdrop matching the icon's sky-to-lavender aura
+    static func stageBackdropGradient(for scheme: ColorScheme) -> LinearGradient {
+        if scheme == .dark {
+            return LinearGradient(
+                colors: [
+                    Color(hex: 0x1A1838),
+                    Color(hex: 0x241B4B),
+                    Color(hex: 0x1B264A)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        } else {
+            return LinearGradient(
+                colors: [
+                    Color(hex: 0xC8F0FF),
+                    Color(hex: 0xC4DBFF),
+                    Color(hex: 0xB3B0FF)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        }
+    }
 
     // Adaptive Surfaces
     static func windowTint(for scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0x0B1220).opacity(0.76) : Color(hex: 0xF1F5F9).opacity(0.78)
+        scheme == .dark ? Color(hex: 0x120F24).opacity(0.80) : Color(hex: 0xF4F2FF).opacity(0.82)
     }
 
     static func cardFill(for scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0x131D31).opacity(0.72) : Color.white.opacity(0.78)
+        scheme == .dark ? Color(hex: 0x1D1836).opacity(0.76) : Color.white.opacity(0.84)
     }
 
     static func cardBorder(for scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color.white.opacity(0.08) : Color(hex: 0x0F172A).opacity(0.07)
+        scheme == .dark ? Color(hex: 0xD8CCFF).opacity(0.13) : Color(hex: 0x7C5CE6).opacity(0.14)
     }
 
     static func pillFill(for scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0x1E293B) : Color(hex: 0xE2E8F0)
+        scheme == .dark ? Color(hex: 0x292247) : Color(hex: 0xEEEAFE)
     }
 
     static func pillBorder(for scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0x334155) : Color(hex: 0xCBD5E1)
+        scheme == .dark ? Color(hex: 0x453A75) : Color(hex: 0xD6CCFA)
     }
 
     static func textPrimary(for scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0xF8FAFC) : Color(hex: 0x0F172A)
+        scheme == .dark ? Color(hex: 0xFAF8FF) : Color(hex: 0x241B3E)
     }
 
     static func textSecondary(for scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0x94A3B8) : Color(hex: 0x475569)
+        scheme == .dark ? Color(hex: 0xBFB6DE) : Color(hex: 0x5B4F7D)
     }
 
     static func textMuted(for scheme: ColorScheme) -> Color {
-        Color(hex: 0x64748B)
+        scheme == .dark ? Color(hex: 0x8A7FB0) : Color(hex: 0x8579A8)
+    }
+
+    static func accent(for scheme: ColorScheme) -> Color {
+        scheme == .dark ? maidVioletSoft : maidViolet
     }
 
     // Layout Metrics

@@ -7,11 +7,11 @@ public protocol RemarkStrategy: Sendable {
 
 public struct IdleRemarkStrategy: RemarkStrategy {
     private let quips: [String] = [
-        "Keys looking a little dusty? Lock 'em down and wipe away.",
-        "Microfiber cloth ready? I'll guard every key while you polish.",
-        "Zero accidental Slack messages on my watch.",
-        "Hit Start Cleaning and scrub fearlessly — even the spacebar is safe.",
-        "Smudges hate to see us coming. Ready whenever you are!"
+        "Microfiber cloth ready! Lock your keys and let's make your Mac shine.",
+        "Spot a smudge? Hit Start Cleaning — I'll guard every single key!",
+        "Zero accidental messages on my watch. Ready for polish duty!",
+        "Keys looking dusty? Lock 'em down and wipe fearlessly!",
+        "Dust and fingerprints don't stand a chance. Ready whenever you are!"
     ]
 
     public init() {}
@@ -143,21 +143,21 @@ public struct BuddyTappedRemarkStrategy: RemarkStrategy {
         switch state {
         case .idle:
             quips = [
-                "Tickles! Grab a microfiber cloth and let's clean.",
-                "Reporting for smudge duty!",
-                "Pro tip: 100% darkness makes dust specks super easy to spot.",
-                "Hold both ⌘ keys for 1.5s anytime if you ever forget your shortcut."
+                "Hehe, ready for smudge duty! Grab your microfiber cloth~",
+                "Reporting for sparkle service! Just click Start Cleaning.",
+                "Pro tip: 100% darkness makes tiny dust specks super easy to spot!",
+                "Hold both ⌘ keys for 1.5s anytime as an emergency unlock."
             ]
         case .cleaning:
             quips = [
-                "Don't mind me — just blocking stray keystrokes like a pro.",
-                "Shields at 100%! Keep polishing.",
-                "Not a single shortcut or click getting past me."
+                "Leave the keys to me — not a single typo is getting past my barrier!",
+                "Barrier at 100%! Polish every corner with confidence.",
+                "Wipe away! Every stray click and keystroke is safely blocked."
             ]
         case .celebrating:
             quips = [
-                "Ooh, shiny! Look at that spotless finish.",
-                "High five! That MacBook looks brand new."
+                "Ta-da! Look at that gleaming, spotless finish!",
+                "Mission complete! Your Mac looks sparkling brand new!"
             ]
         }
         return quips[abs(index) % quips.count]

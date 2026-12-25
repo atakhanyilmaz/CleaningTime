@@ -22,7 +22,7 @@ struct ShortcutRecorderView: View {
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(
                                 captureController.isRecording
-                                    ? CleaningTheme.primaryCyan
+                                    ? CleaningTheme.accent(for: colorScheme)
                                     : CleaningTheme.textSecondary(for: colorScheme)
                             )
 
@@ -34,7 +34,7 @@ struct ShortcutRecorderView: View {
                             )
                             .foregroundStyle(
                                 captureController.isRecording
-                                    ? CleaningTheme.primaryCyan
+                                    ? CleaningTheme.accent(for: colorScheme)
                                     : CleaningTheme.textPrimary(for: colorScheme)
                             )
 
@@ -54,7 +54,7 @@ struct ShortcutRecorderView: View {
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
                             .strokeBorder(
                                 captureController.isRecording
-                                    ? CleaningTheme.primaryCyan
+                                    ? CleaningTheme.accent(for: colorScheme)
                                     : CleaningTheme.pillBorder(for: colorScheme),
                                 lineWidth: captureController.isRecording ? 1.5 : 1
                             )
@@ -69,7 +69,7 @@ struct ShortcutRecorderView: View {
                         .foregroundStyle(
                             shortcut == .defaultShortcut
                                 ? CleaningTheme.textMuted(for: colorScheme)
-                                : CleaningTheme.primaryCyan
+                                : CleaningTheme.accent(for: colorScheme)
                         )
                         .padding(.horizontal, 10)
                         .padding(.vertical, 9)

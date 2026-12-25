@@ -2,7 +2,7 @@ import AppKit
 import CleaningTimeCore
 import SwiftUI
 
-/// Main CleaningTime dashboard view featuring the 3D Sparkle Buddy stage,
+/// Main CleaningTime dashboard view featuring the interactive Anime Maid companion stage,
 /// one-click cleaning trigger, quick lock toggles, and lifetime stats footer.
 struct DashboardView: View {
     @ObservedObject var coordinator: CleaningCoordinator
@@ -32,6 +32,32 @@ struct DashboardView: View {
                 .ignoresSafeArea()
             CleaningTheme.windowTint(for: colorScheme)
                 .ignoresSafeArea()
+
+            // Subtle ambient pastel aura echoing the anime maid app icon
+            RadialGradient(
+                colors: [
+                    CleaningTheme.auraSky.opacity(colorScheme == .dark ? 0.11 : 0.24),
+                    CleaningTheme.maidViolet.opacity(colorScheme == .dark ? 0.08 : 0.10),
+                    .clear
+                ],
+                center: .topLeading,
+                startRadius: 10,
+                endRadius: 340
+            )
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
+
+            RadialGradient(
+                colors: [
+                    CleaningTheme.ribbonPink.opacity(colorScheme == .dark ? 0.09 : 0.14),
+                    .clear
+                ],
+                center: .bottomTrailing,
+                startRadius: 10,
+                endRadius: 280
+            )
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
 
             VStack(spacing: CleaningTheme.sectionSpacing) {
                 topBar
@@ -88,7 +114,16 @@ struct DashboardView: View {
     // MARK: - Top Bar
 
     private var topBar: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 9) {
+            if let icon = AppResourceLocator.appIconImage() {
+                Image(nsImage: icon)
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: 22, height: 22)
+                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                    .shadow(color: CleaningTheme.maidViolet.opacity(0.25), radius: 4, y: 1)
+            }
+
             Text("CleaningTime")
                 .font(.system(size: 17, weight: .semibold, design: .rounded))
                 .foregroundStyle(CleaningTheme.textPrimary(for: colorScheme))
@@ -106,7 +141,7 @@ struct DashboardView: View {
                     .frame(width: 30, height: 30)
                     .background(
                         Circle()
-                            .fill(CleaningTheme.pillFill(for: colorScheme).opacity(0.75))
+                            .fill(CleaningTheme.pillFill(for: colorScheme).opacity(0.82))
                     )
                     .overlay(
                         Circle()
@@ -122,9 +157,9 @@ struct DashboardView: View {
         let (label, accent): (String, Color) = {
             switch coordinator.state {
             case .idle:
-                return ("Ready", CleaningTheme.primaryCyan)
+                return ("Ready", CleaningTheme.accent(for: colorScheme))
             case .cleaning:
-                return ("Cleaning Active", CleaningTheme.activeTeal)
+                return ("Cleaning Active", CleaningTheme.clothMint)
             case .celebrating:
                 return ("Sparkling Clean!", CleaningTheme.celebrationGold)
             }
@@ -198,7 +233,7 @@ struct DashboardView: View {
         )
     }
 
-    // MARK: - Hero 3D Companion Stage
+    // MARK: - Hero Anime Maid Companion Stage
 
     private var heroCompanionStage: some View {
         ZStack(alignment: .bottom) {
@@ -231,11 +266,24 @@ struct DashboardView: View {
         }
         .background(
             RoundedRectangle(cornerRadius: CleaningTheme.cardCornerRadius, style: .continuous)
-                .fill(CleaningTheme.cardFill(for: colorScheme).opacity(0.55))
+                .fill(CleaningTheme.stageBackdropGradient(for: colorScheme))
         )
         .overlay(
             RoundedRectangle(cornerRadius: CleaningTheme.cardCornerRadius, style: .continuous)
-                .strokeBorder(CleaningTheme.cardBorder(for: colorScheme), lineWidth: 1)
+                .strokeBorder(
+                    coordinator.state.isCleaning
+                        ? CleaningTheme.clothMint.opacity(0.55)
+                        : (colorScheme == .dark
+                            ? CleaningTheme.maidVioletSoft.opacity(0.28)
+                            : Color.white.opacity(0.75)),
+                    lineWidth: coordinator.state.isCleaning ? 1.5 : 1
+                )
+        )
+        .shadow(
+            color: (coordinator.state.isCleaning ? CleaningTheme.clothMint : CleaningTheme.maidViolet)
+                .opacity(colorScheme == .dark ? 0.18 : 0.14),
+            radius: 12,
+            y: 4
         )
     }
 
@@ -260,16 +308,20 @@ struct DashboardView: View {
         }
         .font(.system(size: 11, weight: .semibold, design: .rounded))
         .monospacedDigit()
-        .foregroundStyle(CleaningTheme.activeTeal)
+        .foregroundStyle(colorScheme == .dark ? CleaningTheme.clothMintBright : Color(hex: 0x0F766E))
         .padding(.horizontal, 10)
         .padding(.vertical, 4)
         .background(
             Capsule()
-                .fill(CleaningTheme.pillFill(for: colorScheme).opacity(0.9))
+                .fill(
+                    colorScheme == .dark
+                        ? Color(hex: 0x181330).opacity(0.90)
+                        : Color.white.opacity(0.92)
+                )
         )
         .overlay(
             Capsule()
-                .strokeBorder(CleaningTheme.activeTeal.opacity(0.4), lineWidth: 1)
+                .strokeBorder(CleaningTheme.clothMint.opacity(0.5), lineWidth: 1)
         )
     }
 
@@ -278,33 +330,43 @@ struct DashboardView: View {
             coordinator.refreshRemark()
         } label: {
             HStack(spacing: 6) {
+                Image(systemName: "sparkle")
+                    .font(.system(size: 9.5, weight: .bold))
+                    .foregroundStyle(
+                        coordinator.state.isCleaning
+                            ? CleaningTheme.clothMint
+                            : CleaningTheme.ribbonPink
+                    )
+
                 Text(coordinator.currentRemark)
-                    .font(.system(size: 12.5, weight: .medium, design: .rounded))
+                    .font(.system(size: 12.2, weight: .medium, design: .rounded))
                     .foregroundStyle(CleaningTheme.textPrimary(for: colorScheme))
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 12)
-            .padding(.vertical, 7)
+            .padding(.vertical, 6.5)
             .background(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: 13, style: .continuous)
                     .fill(
                         colorScheme == .dark
-                            ? Color(hex: 0x0F172A).opacity(0.84)
-                            : Color.white.opacity(0.90)
+                            ? Color(hex: 0x1A1432).opacity(0.88)
+                            : Color.white.opacity(0.93)
                     )
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: 13, style: .continuous)
                     .strokeBorder(
                         uiState.isRemarkHovered
-                            ? CleaningTheme.primaryCyan.opacity(0.55)
-                            : CleaningTheme.cardBorder(for: colorScheme),
+                            ? CleaningTheme.ribbonPink.opacity(0.65)
+                            : (colorScheme == .dark
+                                ? CleaningTheme.maidVioletSoft.opacity(0.32)
+                                : CleaningTheme.maidViolet.opacity(0.22)),
                         lineWidth: 1
                     )
             )
-            .shadow(color: .black.opacity(colorScheme == .dark ? 0.25 : 0.08), radius: 8, y: 3)
+            .shadow(color: Color(hex: 0x24154B).opacity(colorScheme == .dark ? 0.34 : 0.12), radius: 8, y: 3)
             .scaleEffect(uiState.isRemarkHovered ? 1.015 : 1.0)
         }
         .buttonStyle(.plain)
@@ -313,7 +375,7 @@ struct DashboardView: View {
                 uiState.isRemarkHovered = hovering
             }
         }
-        .help("Click for a fresh remark from Sparkle Buddy")
+        .help("Click for a fresh remark from your cleaning maid")
     }
 
     // MARK: - Primary CTA Button
@@ -360,8 +422,8 @@ struct DashboardView: View {
                     .strokeBorder(Color.white.opacity(uiState.isCTAEnabledHover ? 0.36 : 0.20), lineWidth: 1)
             )
             .shadow(
-                color: (isCleaning ? CleaningTheme.activeTeal : CleaningTheme.primaryCyan)
-                    .opacity(uiState.isCTAEnabledHover ? 0.45 : 0.28),
+                color: (isCleaning ? CleaningTheme.clothMint : CleaningTheme.maidViolet)
+                    .opacity(uiState.isCTAEnabledHover ? 0.48 : 0.30),
                 radius: uiState.isCTAEnabledHover ? 16 : 10,
                 y: 5
             )
@@ -387,6 +449,7 @@ struct DashboardView: View {
                 icon: "keyboard.fill",
                 title: "Lock Keyboard",
                 subtitle: "Ignore keystrokes while wiping keys",
+                accent: CleaningTheme.accent(for: colorScheme),
                 isOn: binding(for: \.lockKeyboard)
             )
 
@@ -398,6 +461,7 @@ struct DashboardView: View {
                 icon: "computermouse.fill",
                 title: "Lock Trackpad & Mouse",
                 subtitle: "Prevent accidental clicks and gestures",
+                accent: CleaningTheme.ribbonPink,
                 isOn: binding(for: \.lockPointer)
             )
 
@@ -409,6 +473,7 @@ struct DashboardView: View {
                 icon: "moon.fill",
                 title: "Darken Screen",
                 subtitle: "Spot smudges easily · Press Esc to toggle",
+                accent: CleaningTheme.sapphireEye,
                 isOn: binding(for: \.dimScreen)
             )
         }
@@ -419,6 +484,7 @@ struct DashboardView: View {
         icon: String,
         title: String,
         subtitle: String,
+        accent: Color,
         isOn: Binding<Bool>
     ) -> some View {
         HStack(spacing: 11) {
@@ -426,7 +492,7 @@ struct DashboardView: View {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(
                         isOn.wrappedValue
-                            ? CleaningTheme.primaryCyan.opacity(colorScheme == .dark ? 0.18 : 0.14)
+                            ? accent.opacity(colorScheme == .dark ? 0.20 : 0.14)
                             : CleaningTheme.pillFill(for: colorScheme)
                     )
                     .frame(width: 30, height: 30)
@@ -435,7 +501,7 @@ struct DashboardView: View {
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(
                         isOn.wrappedValue
-                            ? CleaningTheme.primaryCyan
+                            ? accent
                             : CleaningTheme.textMuted(for: colorScheme)
                     )
             }
@@ -457,7 +523,7 @@ struct DashboardView: View {
                 .labelsHidden()
                 .toggleStyle(.switch)
                 .controlSize(.small)
-                .tint(CleaningTheme.primaryCyan)
+                .tint(accent)
         }
     }
 

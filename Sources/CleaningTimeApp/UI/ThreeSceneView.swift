@@ -277,34 +277,39 @@ private struct ThreeSceneFallbackView: View {
                 .fill(
                     RadialGradient(
                         colors: [
-                            CleaningTheme.primaryCyan.opacity(visualState == .cleaning ? 0.35 : 0.22),
-                            CleaningTheme.secondaryMint.opacity(0.08),
+                            CleaningTheme.maidVioletSoft.opacity(visualState == .cleaning ? 0.34 : 0.24),
+                            CleaningTheme.ribbonPink.opacity(0.10),
                             .clear
                         ],
                         center: .center,
                         startRadius: 10,
-                        endRadius: 85
+                        endRadius: 88
                     )
                 )
-                .frame(width: 170, height: 170)
+                .frame(width: 176, height: 176)
 
-            ZStack {
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: [CleaningTheme.primaryCyan, CleaningTheme.secondaryMint],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                    .frame(width: 82, height: 82)
-                    .shadow(color: CleaningTheme.primaryCyan.opacity(0.35), radius: 18, y: 8)
+            Group {
+                if let icon = AppResourceLocator.appIconImage() {
+                    Image(nsImage: icon)
+                        .resizable()
+                        .interpolation(.high)
+                        .frame(width: 96, height: 96)
+                        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .shadow(color: CleaningTheme.maidViolet.opacity(0.32), radius: 14, y: 6)
+                } else {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                            .fill(CleaningTheme.brandGradient)
+                            .frame(width: 82, height: 82)
+                            .shadow(color: CleaningTheme.maidViolet.opacity(0.35), radius: 16, y: 6)
 
-                Image(systemName: visualState == .cleaning ? "shield.lefthalf.filled" : "sparkles")
-                    .font(.system(size: 32, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white)
+                        Image(systemName: visualState == .cleaning ? "shield.lefthalf.filled" : "sparkles")
+                            .font(.system(size: 32, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.white)
+                    }
+                }
             }
-            .offset(y: animState.floating ? -5 : 5)
+            .offset(y: animState.floating ? -4 : 4)
         }
         .onAppear {
             withAnimation(.easeInOut(duration: 2.2).repeatForever(autoreverses: true)) {

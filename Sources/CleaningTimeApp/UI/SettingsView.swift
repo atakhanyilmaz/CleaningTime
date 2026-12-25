@@ -63,7 +63,7 @@ struct SettingsView: View {
             HStack(spacing: 8) {
                 Image(systemName: "slider.horizontal.3")
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(CleaningTheme.primaryCyan)
+                    .foregroundStyle(CleaningTheme.accent(for: colorScheme))
                 Text("Settings")
                     .font(.system(size: 16, weight: .semibold, design: .rounded))
                     .foregroundStyle(CleaningTheme.textPrimary(for: colorScheme))
@@ -76,7 +76,7 @@ struct SettingsView: View {
             }
             .keyboardShortcut(.defaultAction)
             .buttonStyle(.borderedProminent)
-            .tint(CleaningTheme.primaryCyan)
+            .tint(CleaningTheme.maidViolet)
             .controlSize(.small)
         }
     }
@@ -153,7 +153,7 @@ struct SettingsView: View {
                 in: CleaningPreferences.minimumDimOpacity...CleaningPreferences.maximumDimOpacity,
                 step: 0.01
             )
-            .tint(CleaningTheme.primaryCyan)
+            .tint(CleaningTheme.maidViolet)
 
             HStack {
                 Text("60% Dimmed")
@@ -188,7 +188,7 @@ struct SettingsView: View {
 
             settingsToggleRow(
                 title: "Playful companion commentary",
-                subtitle: "Show Sparkle Buddy's witty remarks in the dashboard.",
+                subtitle: "Show your cleaning maid's playful remarks in the dashboard.",
                 isOn: Binding(
                     get: { coordinator.preferences.enableCompanionRemarks },
                     set: { value in updatePreferences { $0.enableCompanionRemarks = value } }
@@ -236,7 +236,7 @@ struct SettingsView: View {
         HStack(spacing: 6) {
             Image(systemName: icon)
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(CleaningTheme.primaryCyan)
+                .foregroundStyle(CleaningTheme.accent(for: colorScheme))
             Text(title)
                 .font(.system(size: 13, weight: .semibold, design: .rounded))
                 .foregroundStyle(CleaningTheme.textPrimary(for: colorScheme))
@@ -274,7 +274,7 @@ struct SettingsView: View {
             }
         }
         .toggleStyle(.switch)
-        .tint(CleaningTheme.primaryCyan)
+        .tint(CleaningTheme.maidViolet)
     }
 
     private func updatePreferences(_ mutate: (inout CleaningPreferences) -> Void) {

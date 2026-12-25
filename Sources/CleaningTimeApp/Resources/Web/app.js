@@ -25,13 +25,13 @@
   }
 
   function bootstrap() {
-    const canvas = document.getElementById("stage-canvas");
-    if (!canvas || !global.CleaningTimeScene || !global.THREE) {
+    const container = document.getElementById("stage-container");
+    if (!container || !global.CleaningTimeScene) {
       return;
     }
 
-    const { CleaningStageApp } = global.CleaningTimeScene;
-    const stage = new CleaningStageApp(canvas, {
+    const { AnimeMaidStageApp } = global.CleaningTimeScene;
+    const stage = new AnimeMaidStageApp(container, {
       onBuddyTapped: () => {
         postToSwift({ type: "buddyTapped" });
       },

@@ -194,7 +194,7 @@ private final class OverlayContentView: NSView {
         let blockedCount = state.totalBlockedInputs
         let blockedWord = blockedCount == 1 ? "input" : "inputs"
 
-        statusLabel.stringValue = "Cleaning Active  ·  \(elapsedText)  ·  \(blockedCount) \(blockedWord) blocked"
+        statusLabel.stringValue = "✦ Cleaning Active  ·  \(elapsedText)  ·  \(blockedCount) \(blockedWord) blocked"
         shortcutLabel.stringValue = "Esc: toggle darkness  ·  \(state.shortcutDisplay): unlock  ·  Hold both ⌘ (1.5s): emergency unlock"
     }
 
@@ -207,14 +207,19 @@ private final class OverlayContentView: NSView {
         pillContainer.translatesAutoresizingMaskIntoConstraints = false
         pillContainer.wantsLayer = true
         pillContainer.layer?.backgroundColor = NSColor(
-            calibratedRed: 0.08,
-            green: 0.09,
-            blue: 0.12,
-            alpha: 0.86
+            calibratedRed: 0.11,
+            green: 0.08,
+            blue: 0.20,
+            alpha: 0.88
         ).cgColor
         pillContainer.layer?.cornerRadius = 18
         pillContainer.layer?.borderWidth = 1
-        pillContainer.layer?.borderColor = NSColor.white.withAlphaComponent(0.14).cgColor
+        pillContainer.layer?.borderColor = NSColor(
+            calibratedRed: 0.77,
+            green: 0.71,
+            blue: 0.99,
+            alpha: 0.24
+        ).cgColor
         addSubview(pillContainer)
 
         statusLabel.translatesAutoresizingMaskIntoConstraints = false
